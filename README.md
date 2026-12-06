@@ -1,120 +1,32 @@
-# 💼 Linear Regression Model — Salary Prediction  
+# AI & Machine Learning Models
 
-## 📌 Overview  
-This project demonstrates how to use **Linear Regression** to predict an employee’s salary based on their years of experience.  
-It’s a simple yet powerful example of applying **Supervised Machine Learning** using Python and scikit-learn.  
+A set of machine-learning notebooks I wrote and use in my teaching, covering the core model families from regression to deep learning. Every notebook is self-contained and written in Python with scikit-learn, Keras/TensorFlow and matplotlib.
 
----
+| Notebook | Task | Dataset | Libraries |
+|---|---|---|---|
+| [`linear_regression.ipynb`](linear_regression.ipynb) | Predict an employee's salary from years of experience | Salary_Data.csv | scikit-learn, pandas, matplotlib |
+| [`Logistic_Regression.ipynb`](Logistic_Regression.ipynb) | Predict whether a user purchased a product | Social_Network_Ads.csv | scikit-learn |
+| [`Dessision_tree_SVM.ipynb`](Dessision_tree_SVM.ipynb) | Same purchase prediction, with a decision tree and an SVM | Social_Network_Ads.csv | scikit-learn |
+| [`clustering_KMeans.ipynb`](clustering_KMeans.ipynb) | Segment mall customers into groups | Mall_Customers.csv | scikit-learn, matplotlib |
+| [`ANN.ipynb`](ANN.ipynb) | Predict diabetes with a multilayer perceptron | diabetes3.csv | Keras |
+| [`CNN_Mnist.ipynb`](CNN_Mnist.ipynb) | Handwritten digit classification | MNIST (loaded through Keras) | TensorFlow / Keras |
 
-## 🧠 What is Linear Regression?  
-**Linear Regression** is a statistical model used to predict a continuous value (like salary) based on one or more input features (like years of experience).  
-It finds the **best-fitting straight line** that represents the relationship between the input (X) and the output (Y).  
+## What each notebook covers
 
-🧾p Formula:  
-\[
-y = aX + b
-\]  
-Where:  
-- **a** → Slope (how much salary increases per year of experience)  
-- **b** → Intercept (the base salary when experience = 0)  
+- **Regression** — train/test split, fitting the model, predicting, evaluating with mean absolute error, and plotting the regression line against the data.
+- **Classification** — feature scaling, training logistic regression, a decision tree and an SVM, then comparing their predictions on the same data.
+- **Clustering** — the elbow method to choose the number of clusters, then K-Means and a visualisation of the resulting segments.
+- **Neural networks** — building a sequential Keras model layer by layer, compiling, training over epochs, and reading the loss and accuracy curves.
+- **Convolutional networks** — reshaping MNIST into image tensors, building convolution and pooling layers, training, and evaluating on the test set.
 
----
+## Running a notebook
 
-## 🧬 Steps in the Code  
+Open any notebook in Jupyter or Google Colab and run the cells in order.
 
-### 1. Importing the Dataset  
+The notebooks were written in Google Colab and read their CSVs from `/content/`, so the data files are not stored in this repository. To run one locally, download the dataset and point the `read_csv` line at your own path — for example:
+
 ```python
-import pandas as pd
-dataset = pd.read_csv("/content/Salary_Data.csv")
-x = dataset.iloc[:, [0]].values
-y = dataset.iloc[:, 1].values
-```
-We load the dataset and separate features (**x = Years of Experience**) and target (**y = Salary**).
-
----
-
-### 2. Splitting Data into Training and Testing Sets  
-```python
-from sklearn.model_selection import train_test_split
-x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.20)
-```
-This splits the data into:
-- **80%** for training  
-- **20%** for testing  
-
----
-
-### 3. Training the Linear Regression Model  
-```python
-from sklearn.linear_model import LinearRegression
-regressor = LinearRegression()
-regressor.fit(x_train, y_train)
-```
-We create a regression object and train it using the training data.
-
----
-
-### 4. Making Predictions  
-```python
-y_pred = regressor.predict(x_test)
-print(y_pred)
-```
-We predict salaries for the test set and compare them with actual values.
-
----
-
-### 5. Model Evaluation  
-```python
-from sklearn.metrics import mean_absolute_error
-print(mean_absolute_error(y_test, y_pred))
-```
-We use **Mean Absolute Error (MAE)** to check how accurate the predictions are.
-
----
-
-### 6. Regression Equation  
-```python
-A = regressor.coef_   # Slope
-b = regressor.intercept_  # Intercept
-print("y =", A, "X +", b)
-```
-This gives the final regression line equation used to make predictions.
-
-Example:
-```python
-print("The salary of the employee is:", regressor.predict([[10.5]]))
-```
-Predicts the salary for **10.5 years of experience**.
-
----
-
-### 7. Visualizing the Results  
-
-**Training Data Visualization**
-```python
-plt.scatter(x_train, y_train, color='red')
-plt.plot(x_train, regressor.predict(x_train), color='blue')
-plt.title("Salary vs Experience (Training Set)")
-plt.xlabel("Years of Experience")
-plt.ylabel("Salary")
-plt.show()
+dataset = pd.read_csv("Salary_Data.csv")
 ```
 
-**Testing Data Visualization**
-```python
-plt.scatter(x_test, y_test, color='red')
-plt.plot(x_train, regressor.predict(x_train), color='blue')
-plt.title("Salary vs Experience (Test Set)")
-plt.xlabel("Years of Experience")
-plt.ylabel("Salary")
-plt.show()
-```
-- 🔴 Red dots → Actual salaries  
-- 🔵 Blue line → Predicted regression line  
-
----
-
-## 🏁 Conclusion  
-This model successfully predicts employee salaries based on experience using **Linear Regression**.  
-It’s a foundational step for understanding predictive analytics and machine learning in Python.  
-
+All the datasets above are small public ones (Salary_Data, Social_Network_Ads, Mall_Customers, the Pima-style diabetes set); MNIST downloads itself through `keras.datasets`.
